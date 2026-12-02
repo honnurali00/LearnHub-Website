@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | LearnHub</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script defer src="supabase.js"></script>
+    <script defer src="auth.js"></script>
+    <script defer src="admin.js"></script>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container nav-content">
+        <a href="admin.html" class="logo">Learn<span>Hub.</span></a>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#accounts">Accounts</a>
+            <a href="#enrollments">Enrollments</a>
+        </nav>
+
+        <button type="button" class="btn btn-outline" onclick="logout()">
+            Logout
+        </button>
+    </div>
+</header>
+
+<main class="dashboard-page">
+
+    <section class="dashboard-welcome" id="dashboard">
+        <div class="container">
+            <span class="hero-label">ADMINISTRATION PORTAL</span>
+            <h1>Welcome, <span id="adminName">Admin</span>!</h1>
+            <p>Monitor accounts, courses and student enrollments.</p>
+        </div>
+    </section>
+
+    <section class="container dashboard-content">
+
+        <!-- ACCOUNT STATISTICS -->
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <p>Total Accounts</p>
+                <h2 id="totalAccounts">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🎓</div>
+                <p>Students</p>
+                <h2 id="totalStudents">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">👨‍🏫</div>
+                <p>Mentors</p>
+                <h2 id="totalMentors">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⚙️</div>
+                <p>Admins</p>
+                <h2 id="totalAdmins">0</h2>
+            </div>
+
+        </div>
+
+        <!-- ENROLLMENT STATISTICS -->
+        <section class="dashboard-section" id="enrollments">
+
+            <div class="section-heading align-left">
+                <span>COURSE ANALYTICS</span>
+                <h2>Enrollment Overview</h2>
+                <p>View student enrollment numbers for every course.</p>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <p>Total Enrollments</p>
+                    <h2 id="totalEnrollments">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <p>Recorded Enrollment Fees</p>
+                    <h2 id="totalRevenue">₹0</h2>
+                </div>
+
+            </div>
+
+            <div id="adminCourseStats" class="course-grid">
+                <p>Loading course statistics...</p>
+            </div>
+
+        </section>
+
+        <!-- REGISTERED ACCOUNTS -->
+        <section class="dashboard-section" id="accounts">
+
+            <div class="section-heading align-left">
+                <span>USER MANAGEMENT</span>
+                <h2>Registered Accounts</h2>
+                <p>View all registered users and their assigned roles.</p>
+            </div>
+
+            <div class="filter-bar">
+
+                <input
+                    type="search"
+                    id="accountSearch"
+                    placeholder="Search by name or email..."
+                >
+
+                <select id="roleFilter">
+                    <option value="">All Roles</option>
+                    <option value="student">Students</option>
+                    <option value="mentor">Mentors</option>
+                    <option value="admin">Admins</option>
+                </select>
+
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Account Role</th>
+                            <th>Account ID</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="adminAccountTable">
+                        <tr>
+                            <td colspan="4">Loading accounts...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- ENROLLMENT DETAILS -->
+        <section class="dashboard-section">
+
+            <div class="section-heading align-left">
+                <span>ENROLLMENT RECORDS</span>
+                <h2>Student Course Details</h2>
+                <p>View which students enrolled in each course.</p>
+            </div>
+
+            <div class="filter-bar">
+                <input
+                    type="search"
+                    id="enrollmentSearch"
+                    placeholder="Search student or course..."
+                >
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Enrollment Date</th>
+                            <th>Fee</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="adminEnrollmentTable">
+                        <tr>
+                            <td colspan="5">Loading enrollments...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <a href="index.html" class="logo">Learn<span>Hub.</span></a>
+        <p>© 2026 LearnHub. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>

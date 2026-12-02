@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | LearnHub</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script defer src="supabase.js"></script>
+    <script defer src="auth.js"></script>
+    <script defer src="student.js"></script>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container nav-content">
+        <a href="student.html" class="logo">Learn<span>Hub.</span></a>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#myCourses">My Courses</a>
+            <a href="#availableCourses">Explore Courses</a>
+        </nav>
+
+        <button type="button" class="btn btn-outline" onclick="logout()">
+            Logout
+        </button>
+    </div>
+</header>
+
+<main class="dashboard-page">
+
+    <section class="dashboard-welcome" id="dashboard">
+        <div class="container">
+            <span class="hero-label">STUDENT PORTAL</span>
+            <h1>Welcome, <span id="studentName">Student</span>!</h1>
+            <p>Continue learning and track your course progress.</p>
+        </div>
+    </section>
+
+    <section class="container dashboard-content">
+
+        <!-- SUMMARY -->
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <p>Enrolled Courses</p>
+                <h2 id="totalEnrolled">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🕒</div>
+                <p>Upcoming Courses</p>
+                <h2 id="upcomingCourses">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🎓</div>
+                <p>Completed Courses</p>
+                <h2 id="completedCourses">0</h2>
+            </div>
+
+        </div>
+
+        <!-- MY COURSES -->
+        <section class="dashboard-section" id="myCourses">
+
+            <div class="section-heading align-left">
+                <span>YOUR LEARNING</span>
+                <h2>My Enrolled Courses</h2>
+                <p>View your enrollment details and course schedule.</p>
+            </div>
+
+            <div id="enrolledCourses" class="course-grid">
+                <p>Loading your courses...</p>
+            </div>
+
+        </section>
+
+        <!-- AVAILABLE COURSES -->
+        <section class="dashboard-section" id="availableCourses">
+
+            <div class="section-heading align-left">
+                <span>START LEARNING</span>
+                <h2>Available Courses</h2>
+                <p>Enroll in a course to begin your learning journey.</p>
+            </div>
+
+            <div id="availableCourseList" class="course-grid">
+                <p>Loading available courses...</p>
+            </div>
+
+        </section>
+
+        <!-- ANNOUNCEMENTS -->
+        <section class="dashboard-section">
+
+            <div class="section-heading align-left">
+                <span>UPDATES</span>
+                <h2>Mentor Announcements</h2>
+                <p>Important updates about your courses.</p>
+            </div>
+
+            <div id="studentAnnouncements" class="announcement-list">
+                <p>Loading announcements...</p>
+            </div>
+
+        </section>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <a href="index.html" class="logo">Learn<span>Hub.</span></a>
+        <p>© 2026 LearnHub. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentor Dashboard | LearnHub</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script defer src="supabase.js"></script>
+    <script defer src="auth.js"></script>
+    <script defer src="mentor.js"></script>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container nav-content">
+        <a href="mentor.html" class="logo">Learn<span>Hub.</span></a>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#courses">My Courses</a>
+            <a href="#students">Students</a>
+        </nav>
+
+        <button type="button" class="btn btn-outline" onclick="logout()">
+            Logout
+        </button>
+    </div>
+</header>
+
+<main class="dashboard-page">
+
+    <section class="dashboard-welcome" id="dashboard">
+        <div class="container">
+            <span class="hero-label">MENTOR PORTAL</span>
+            <h1>Welcome, <span id="mentorName">Mentor</span>!</h1>
+            <p>Manage your courses, students and schedules.</p>
+        </div>
+    </section>
+
+    <section class="container dashboard-content">
+
+        <!-- STATISTICS -->
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <p>Total Courses</p>
+                <h2 id="mentorCourseCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">👨‍🎓</div>
+                <p>Total Enrollments</p>
+                <h2 id="mentorStudentCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📢</div>
+                <p>Announcements</p>
+                <h2 id="mentorAnnouncementCount">0</h2>
+            </div>
+
+        </div>
+
+        <!-- COURSE MANAGEMENT -->
+        <section class="dashboard-section" id="courses">
+
+            <div class="section-heading align-left">
+                <span>COURSE MANAGEMENT</span>
+                <h2>Manage Course Schedules</h2>
+                <p>Set course start and end dates and times.</p>
+            </div>
+
+            <div id="mentorCourses" class="course-grid">
+                <p>Loading courses...</p>
+            </div>
+
+        </section>
+
+        <!-- STUDENTS -->
+        <section class="dashboard-section" id="students">
+
+            <div class="section-heading align-left">
+                <span>STUDENT MANAGEMENT</span>
+                <h2>Enrolled Students</h2>
+                <p>See who has enrolled in each course.</p>
+            </div>
+
+            <div class="filter-bar">
+                <input
+                    type="search"
+                    id="studentSearch"
+                    placeholder="Search student by name or email..."
+                >
+
+                <select id="courseFilter">
+                    <option value="">All Courses</option>
+                    <option value="HTML and CSS">HTML and CSS</option>
+                    <option value="Python Programming">Python Programming</option>
+                    <option value="Java Programming">Java Programming</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Enrollment Date</th>
+                            <th>Fee</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="mentorStudentTable">
+                        <tr>
+                            <td colspan="5">Loading student records...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- ANNOUNCEMENTS -->
+        <section class="dashboard-section">
+
+            <div class="section-heading align-left">
+                <span>COMMUNICATION</span>
+                <h2>Course Announcements</h2>
+                <p>Share important updates with your students.</p>
+            </div>
+
+            <form id="announcementForm" class="announcement-form">
+
+                <label for="announcementCourse">Select Course</label>
+
+                <select id="announcementCourse" required>
+                    <option value="">Choose a course</option>
+                    <option value="HTML and CSS">HTML and CSS</option>
+                    <option value="Python Programming">Python Programming</option>
+                    <option value="Java Programming">Java Programming</option>
+                </select>
+
+                <label for="announcementText">Announcement</label>
+
+                <textarea
+                    id="announcementText"
+                    rows="4"
+                    placeholder="Write an update for your students..."
+                    required
+                ></textarea>
+
+                <button type="submit" class="btn btn-primary">
+                    Publish Announcement →
+                </button>
+
+                <p id="announcementMessage" class="form-message"></p>
+
+            </form>
+
+        </section>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <a href="index.html" class="logo">Learn<span>Hub.</span></a>
+        <p>© 2026 LearnHub. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>
